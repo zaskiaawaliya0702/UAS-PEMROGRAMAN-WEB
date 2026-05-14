@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Expense Tracker</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #1e1b4b, #312e81, #6d28d9);
+        min-height: 100vh;
+        padding: 40px 20px;
+        color: white;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 35px;
+      }
+
+      .header h1 {
+        font-size: 48px;
+        margin-bottom: 10px;
+      }
+
+      .header p {
+        color: #d1d5db;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(14px);
+        border-radius: 25px;
+        padding: 30px;
+        max-width: 500px;
+        margin: 0 auto 40px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .input-group {
+        margin-bottom: 18px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+
+      input {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 14px;
+        outline: none;
+        background: #f8fafc;
+        font-size: 14px;
+      }
+
+      input:focus {
+        box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.4);
+      }
+
+      button {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #ec4899, #8b5cf6);
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
+      }
+
+      .expense-card {
+        background: white;
+        color: #111827;
+        border-radius: 25px;
+        padding: 25px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .expense-card h2 {
+        margin-bottom: 20px;
+        color: #4f46e5;
+        text-align: center;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        background: #4f46e5;
+        color: white;
+        padding: 14px;
+      }
+
+      td {
+        padding: 14px;
+        text-align: center;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      tr:hover {
+        background: #f3f4f6;
+      }
+
+      td button {
+        width: auto;
+        padding: 8px 14px;
+        margin: 2px;
+        border-radius: 10px;
+        font-size: 13px;
+      }
+
+      .total-box {
+        margin-top: 30px;
+        text-align: center;
+      }
+
+      .total-box h2 {
+        display: inline-block;
+        background: linear-gradient(135deg, #ec4899, #8b5cf6);
+        padding: 18px 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(34, 197, 94, 0.4);
+      }
+
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 34px;
+        }
+
+        table {
+          font-size: 12px;
+        }
+
+        th,
+        td {
+          padding: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Expense Tracker</h1>
+        <p>Manage your daily student expenses easily</p>
+      </div>
+
+      <div class="card">
+        <form id="formPengeluaran">
+          <input type="hidden" id="id" />
+
+          <div class="input-group">
+            <label>Tanggal</label>
+            <input type="date" id="tanggal" required />
+          </div>
+
+          <div class="input-group">
+            <label>Kategori</label>
+            <input
+              type="text"
+              id="kategori"
+              placeholder="Example: Food"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label>Keterangan</label>
+            <input
+              type="text"
+              id="keterangan"
+              placeholder="Example: Buy fried rice"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label>Harga</label>
+            <input
+              type="number"
+              id="jumlah"
+              placeholder="Example: 15000"
+              required
+            />
+          </div>
+
+          <button type="submit">Save Expense</button>
+        </form>
+      </div>
+
+      <div class="expense-card">
+        <h2>Expense List</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Date</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th>Price</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="dataPengeluaran"></tbody>
+        </table>
+      </div>
+
+      <div class="total-box">
+        <h2 id="totalPengeluaran">Total Expense: Rp 0</h2>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
